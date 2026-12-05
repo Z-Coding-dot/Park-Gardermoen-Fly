@@ -26,7 +26,7 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         question: 'Hva koster bilpolering hos Park Gardemoen Fly?',
-        answer: 'Pris for bilpolering er ikke bekreftet ennå. Vi viser ikke et prisanslag før prislisten er lagt inn.',
+        answer: 'Utvendig polering koster 2 599 kr. Andre priser for bilpleie finner du på tjenestesiden.',
       },
       {
         question: 'Hvilke fordeler får jeg med parkering med bilutlevering?',

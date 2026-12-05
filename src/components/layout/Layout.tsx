@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { ArrowRight, Menu, X } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { business } from '../../config/business'
+import { ScrollToTop } from './ScrollToTop'
 
 const links = [
   ['Priser', '/priser'],
   ['Tjenester', '/tjenester'],
   ['Slik fungerer det', '/slik-fungerer-det'],
   ['Spørsmål og svar', '/faq'],
+  ['Logg inn', '/logg-inn'],
 ] as const
 
 export function Layout() {
@@ -37,15 +39,16 @@ export function Layout() {
       </header>
 
       <main><Outlet /></main>
+      <ScrollToTop />
 
       <footer className="bg-[#112d25] px-5 pb-6 pt-14 text-white sm:px-8 sm:pt-16 lg:px-10">
         <div className="mx-auto grid max-w-[1240px] gap-10 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr]">
           <div>
             <Link to="/" className="inline-flex text-lg font-extrabold tracking-tight text-white">Park <span className="ml-1 text-[#8fd09f]">Gardemoen</span> <span className="ml-1">Fly</span></Link>
-            <p className="mt-4 max-w-sm text-sm leading-6 text-white/60">Informasjon og bestillingsforhåndsvisning for parkering ved Oslo lufthavn Gardermoen.</p>
+            <p className="mt-4 max-w-sm text-sm leading-6 text-white/60">Informasjon om parkering ved Oslo lufthavn Gardermoen.</p>
           </div>
           <div><h2 className="text-xs font-bold uppercase tracking-[.14em] text-white/45">Utforsk</h2><div className="mt-4 flex flex-col items-start gap-3">{links.map(([label, href]) => <Link key={href} to={href} className="text-sm text-white/75 transition hover:text-white">{label}</Link>)}</div></div>
-          <div><h2 className="text-xs font-bold uppercase tracking-[.14em] text-white/45">Kom i gang</h2><Link to="/bestill" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#a5ddb1] transition hover:text-white">Planlegg parkering <ArrowRight size={15} /></Link><p className="mt-3 max-w-xs text-xs leading-5 text-white/45">Bestillingsflyten er en forhåndsvisning. Ingen reservasjon sendes.</p></div>
+          <div><h2 className="text-xs font-bold uppercase tracking-[.14em] text-white/45">Kom i gang</h2><Link to="/bestill" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#a5ddb1] transition hover:text-white">Planlegg parkering <ArrowRight size={15} /></Link><p className="mt-3 max-w-xs text-xs leading-5 text-white/45">Ingen reservasjon sendes fra nettsiden.</p></div>
         </div>
         <div className="mx-auto flex max-w-[1240px] flex-col gap-2 pt-5 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between"><span>© {new Date().getFullYear()} {business.name}</span><span>Parkering ved Gardermoen</span></div>
       </footer>

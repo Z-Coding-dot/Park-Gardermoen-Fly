@@ -34,23 +34,26 @@ export function HomePage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-[#f2f5ef]">
-        <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-5 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:min-h-[660px] lg:grid-cols-[0.88fr_1.12fr] lg:gap-8 lg:px-10 lg:py-16">
-          <div className="relative z-10 max-w-[620px]">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#dce5d8] bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[.15em] text-[#17723d]">
-              <span className="size-2 rounded-full bg-[#20a65a]" /> Parkering ved Gardermoen
+      <section className="relative isolate overflow-hidden bg-[#102b27]">
+        <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1800&q=88" alt="" aria-hidden="true" className="absolute inset-0 -z-20 size-full object-cover object-center" />
+        <div className="absolute inset-0 -z-10 bg-[#102b27]/70" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#102b27]/25 via-transparent to-[#102b27]/75" />
+        <div className="mx-auto flex min-h-[680px] max-w-[1320px] items-center justify-center px-5 py-16 text-center sm:min-h-[720px] sm:px-8 sm:py-20 lg:min-h-[760px] lg:px-10">
+          <div className="w-full max-w-[980px]">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.15em] text-white backdrop-blur-sm">
+              <span className="size-2 rounded-full bg-[#8ed49f]" /> Parkering ved Gardermoen
             </div>
-            <h1 className="max-w-[620px] text-5xl font-extrabold leading-[1.02] tracking-[-.055em] text-[#102b27] sm:text-6xl lg:text-[76px]">
+            <h1 className="mx-auto max-w-[900px] text-5xl font-extrabold leading-[1.02] tracking-[-.055em] text-white sm:text-6xl lg:text-[76px]">
               Reisen starter med en enklere parkering.
             </h1>
-            <p className="mt-6 max-w-[530px] text-base leading-7 text-[#52645e] sm:text-lg sm:leading-8">
+            <p className="mx-auto mt-6 max-w-[680px] text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
               Planlegg parkeringen ved Oslo lufthavn Gardermoen. Velg reiseperioden, legg inn bilopplysningene og få oversikt før du går videre.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold text-[#28423a]">
-              <span className="inline-flex items-center gap-2"><Check size={17} className="text-[#188347]" /> Velg reisedatoer</span>
-              <span className="inline-flex items-center gap-2"><Check size={17} className="text-[#188347]" /> Se alt samlet</span>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-sm font-semibold text-white/90">
+              <span className="inline-flex items-center gap-2"><Check size={17} className="text-[#a3dfaf]" /> Velg reisedatoer</span>
+              <span className="inline-flex items-center gap-2"><Check size={17} className="text-[#a3dfaf]" /> Se alt samlet</span>
             </div>
-            <form onSubmit={startBooking} className="mt-9 grid gap-3 rounded-2xl border border-[#e4e9e2] bg-white p-4 shadow-[0_20px_50px_-30px_rgba(21,52,39,.35)] sm:grid-cols-[1fr_1fr_auto] sm:items-end sm:gap-4 sm:p-5">
+            <form onSubmit={startBooking} className="mx-auto mt-9 grid max-w-[900px] gap-3 rounded-2xl border border-white/70 bg-white p-4 text-left shadow-[0_24px_70px_-28px_rgba(0,0,0,.55)] sm:grid-cols-[1fr_1fr_auto] sm:items-end sm:gap-4 sm:p-5">
               <label className="flex min-w-0 flex-col gap-2 text-xs font-bold tracking-wide text-[#52645e]" htmlFor="hero-departure">
                 <span className="inline-flex items-center gap-2"><CalendarDays size={16} className="text-[#188347]" /> AVREISE</span>
                 <input id="hero-departure" type="date" value={departure} onChange={(event) => setDeparture(event.target.value)} className="h-12 w-full rounded-lg border border-[#dce4dd] bg-[#fbfcfa] px-3 text-sm font-medium text-[#18352b] outline-none transition focus:border-[#178347] focus:ring-4 focus:ring-[#178347]/10" />
@@ -63,19 +66,7 @@ export function HomePage() {
                 Finn parkering <ArrowRight size={17} />
               </button>
             </form>
-            <p className="mt-3 px-1 text-xs leading-5 text-[#6a7973]">Forhåndsvisning: skjemaet sender ingen reservasjon.</p>
-          </div>
-
-          <div className="relative min-h-[300px] overflow-hidden rounded-[28px] sm:min-h-[420px] lg:min-h-[530px]">
-            <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1500&q=88" alt="Biler parkert på et ryddig parkeringsområde" className="absolute inset-0 size-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102b27]/55 via-transparent to-transparent" />
-            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white sm:bottom-7 sm:left-7 sm:right-7">
-              <div>
-                <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-white/80"><MapPin size={15} /> Gardermoen</div>
-                <p className="max-w-[340px] text-2xl font-bold leading-tight sm:text-3xl">God oversikt før du setter kursen mot flyplassen.</p>
-              </div>
-              <a href="#slik-fungerer-det" aria-label="Se hvordan bestillingen fungerer" className="hidden size-12 shrink-0 items-center justify-center rounded-full bg-white text-[#14352b] transition hover:-translate-y-1 sm:flex"><ArrowDown size={20} /></a>
-            </div>
+            <a href="#slik-fungerer-det" className="mx-auto mt-7 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white/85 transition hover:bg-white/10 hover:text-white">Se hvordan det fungerer <ArrowDown size={16} /></a>
           </div>
         </div>
       </section>
@@ -109,7 +100,7 @@ export function HomePage() {
             </article>)}
           </div>
           <div className="mt-8 rounded-2xl bg-[#f0f5ef] px-6 py-5 text-sm leading-6 text-[#53645b] sm:px-8">
-            <span className="font-bold text-[#173a2d]">Om forhåndsvisningen:</span> Nettsiden viser hvordan bestillingsflyten kan fungere. Ingen reservasjon sendes, og opplysninger lagres ikke.
+            <span className="font-bold text-[#173a2d]">Bestillingsinformasjon:</span> Ingen reservasjon sendes fra nettsiden, og kontaktopplysninger blir ikke lagret.
           </div>
         </div>
       </section>
@@ -123,11 +114,11 @@ export function HomePage() {
             <Link to="/bestill" className="mt-7 inline-flex items-center gap-3 rounded-lg bg-[#138347] px-6 py-4 text-sm font-bold text-white transition hover:bg-[#0f6f3b] focus:outline-none focus:ring-4 focus:ring-[#138347]/25">Start planleggingen <ArrowRight size={17} /></Link>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <article className="rounded-2xl bg-white p-6 sm:col-span-2 sm:p-8">
-              <div className="flex items-start gap-4"><span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#eff6ef] text-[#168348]"><Clock3 size={21} /></span><div><h3 className="text-lg font-bold text-[#173a2d]">Velg parkeringsperioden</h3><p className="mt-2 max-w-xl text-sm leading-6 text-[#687970]">Start med datoene for avreise og retur. Du kan gå gjennom opplysningene samlet før du avslutter forhåndsvisningen.</p></div></div>
+            <article className="rounded-2xl border border-[#e4eae3] bg-white p-6 shadow-[0_12px_34px_-30px_rgba(16,43,39,.4)] transition duration-200 hover:-translate-y-0.5 hover:border-[#c8ddc7] hover:shadow-[0_20px_42px_-30px_rgba(16,43,39,.32)] sm:col-span-2 sm:p-8">
+              <div className="flex items-start gap-4"><span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#eff6ef] text-[#168348]"><Clock3 size={21} /></span><div><h3 className="text-lg font-bold text-[#173a2d]">Velg parkeringsperioden</h3><p className="mt-2 max-w-xl text-sm leading-6 text-[#687970]">Start med datoene for avreise og retur. Gå gjennom opplysningene samlet før du fortsetter.</p></div></div>
             </article>
-            <article className="rounded-2xl bg-[#173a2d] p-6 text-white sm:p-7"><CalendarDays size={22} className="text-[#91d4a7]" /><h3 className="mt-5 text-lg font-bold">Tydelige datoer</h3><p className="mt-2 text-sm leading-6 text-white/70">Returdatoen kan ikke settes før avreisedatoen.</p></article>
-            <article className="rounded-2xl bg-white p-6 sm:p-7"><CarFront size={22} className="text-[#168348]" /><h3 className="mt-5 text-lg font-bold text-[#173a2d]">Bilopplysninger samlet</h3><p className="mt-2 text-sm leading-6 text-[#687970]">Se bil- og kontaktfeltene i samme oversiktlige flyt.</p></article>
+            <article className="rounded-2xl bg-[#173a2d] p-6 text-white shadow-[0_16px_36px_-28px_rgba(16,43,39,.55)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_42px_-28px_rgba(16,43,39,.55)] sm:p-7"><CalendarDays size={22} className="text-[#91d4a7]" /><h3 className="mt-5 text-lg font-bold">Tydelige datoer</h3><p className="mt-2 text-sm leading-6 text-white/70">Returdatoen kan ikke settes før avreisedatoen.</p></article>
+            <article className="rounded-2xl border border-[#e4eae3] bg-white p-6 shadow-[0_12px_34px_-30px_rgba(16,43,39,.4)] transition duration-200 hover:-translate-y-0.5 hover:border-[#c8ddc7] hover:shadow-[0_20px_42px_-30px_rgba(16,43,39,.32)] sm:p-7"><CarFront size={22} className="text-[#168348]" /><h3 className="mt-5 text-lg font-bold text-[#173a2d]">Bilopplysninger samlet</h3><p className="mt-2 text-sm leading-6 text-[#687970]">Se bil- og kontaktfeltene i samme oversiktlige flyt.</p></article>
           </div>
         </div>
       </section>
@@ -164,7 +155,7 @@ export function HomePage() {
 
       <section className="bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
         <div className="mx-auto grid max-w-[1240px] gap-10 lg:grid-cols-[.7fr_1.3fr]">
-          <div><p className="text-xs font-bold uppercase tracking-[.16em] text-[#168348]">Spørsmål og svar</p><h2 className="mt-3 text-4xl font-extrabold tracking-[-.045em] text-[#102b27] sm:text-5xl">Før du går videre.</h2><p className="mt-5 max-w-sm leading-7 text-[#63736c]">Praktisk informasjon om denne nettsidens bestillingsforhåndsvisning.</p><Link to="/faq" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#168348] hover:text-[#105b32]">Alle spørsmål <ArrowRight size={16} /></Link></div>
+          <div><p className="text-xs font-bold uppercase tracking-[.16em] text-[#168348]">Spørsmål og svar</p><h2 className="mt-3 text-4xl font-extrabold tracking-[-.045em] text-[#102b27] sm:text-5xl">Før du går videre.</h2><p className="mt-5 max-w-sm leading-7 text-[#63736c]">Praktisk informasjon om parkering, tjenester og reiseperioden.</p><Link to="/faq" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#168348] hover:text-[#105b32]">Alle spørsmål <ArrowRight size={16} /></Link></div>
           <div className="divide-y divide-[#e7ece6] border-y border-[#e7ece6]">
             {faqs.map((faq) => <details key={faq.question} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-base font-bold text-[#173a2d] marker:hidden">{faq.question}<span className="text-xl font-normal text-[#168348] transition group-open:rotate-45">+</span></summary><p className="max-w-2xl pt-3 pr-8 text-sm leading-6 text-[#687970]">{faq.answer}</p></details>)}
           </div>
@@ -173,7 +164,7 @@ export function HomePage() {
 
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-6 rounded-[24px] bg-[#eaf3e9] p-7 sm:p-10 md:flex-row md:items-center md:justify-between md:p-12">
-          <div><p className="text-xs font-bold uppercase tracking-[.16em] text-[#168348]">Neste steg</p><h2 className="mt-2 text-3xl font-extrabold tracking-[-.04em] text-[#102b27] sm:text-4xl">Klar til å planlegge parkeringen?</h2><p className="mt-3 max-w-xl text-sm leading-6 text-[#5c6f64]">Legg inn reisedatoene og se gjennom opplysningene i bestillingsforhåndsvisningen.</p></div>
+          <div><p className="text-xs font-bold uppercase tracking-[.16em] text-[#168348]">Neste steg</p><h2 className="mt-2 text-3xl font-extrabold tracking-[-.04em] text-[#102b27] sm:text-4xl">Klar til å planlegge parkeringen?</h2><p className="mt-3 max-w-xl text-sm leading-6 text-[#5c6f64]">Legg inn reisedatoene og se gjennom opplysningene samlet.</p></div>
           <Link to="/bestill" className="inline-flex shrink-0 items-center justify-center gap-3 rounded-lg bg-[#138347] px-6 py-4 text-sm font-bold text-white transition hover:bg-[#0f6f3b] focus:outline-none focus:ring-4 focus:ring-[#138347]/25">Bestill parkering <ArrowRight size={17} /></Link>
         </div>
       </section>

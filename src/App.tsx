@@ -3,6 +3,8 @@ import { Layout } from './components/layout/Layout'
 import { HomePage } from './pages/HomePage'
 import { BookingPage } from './pages/BookingPage'
 import { SimplePage } from './pages/SimplePage'
+import { ServicesPage } from './pages/ServicesPage'
+import { AuthPage } from './pages/AuthPage'
 
 export default function App() {
   return (
@@ -10,11 +12,14 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="bestill" element={<BookingPage />} />
+        <Route path="logg-inn" element={<AuthPage mode="login" />} />
+        <Route path="registrer" element={<AuthPage mode="signup" />} />
+        <Route path="glemt-passord" element={<AuthPage mode="forgot" />} />
         <Route path="priser" element={<SimplePage title="Priser for parkering" />} />
-        <Route path="tjenester" element={<SimplePage title="Parkering og tjenester" />} />
+        <Route path="tjenester" element={<ServicesPage />} />
         <Route path="langtidsparkering" element={<SimplePage title="Langtidsparkering" />} />
         <Route path="elbil-parkering" element={<SimplePage title="Parkering for elbil" />} />
-        <Route path="bilpleie" element={<SimplePage title="Bilpleie" />} />
+        <Route path="bilpleie" element={<ServicesPage group="car-care" />} />
         <Route path="bilutleie" element={<SimplePage title="Bilutleie" />} />
         <Route path="bedriftsavtale" element={<SimplePage title="Bedriftsavtale" />} />
         <Route path="slik-fungerer-det" element={<SimplePage title="Slik fungerer det" />} />

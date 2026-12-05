@@ -3,7 +3,7 @@ import { CalendarDays, CarFront, ShieldCheck } from 'lucide-react'
 const benefits = [
   { icon: CalendarDays, title: 'Enkel bestilling', text: 'Velg reisetid og registrer bilens opplysninger i en tydelig flyt.' },
   { icon: CarFront, title: 'Parkering ved Gardermoen', text: 'Praktisk flyplassparkering når tjenesteopplysningene er bekreftet.' },
-  { icon: ShieldCheck, title: 'Oversikt fra start', text: 'Se bestillingen samlet før du fullfører forhåndsvisningen.' },
+  { icon: ShieldCheck, title: 'Oversikt fra start', text: 'Se bestillingen samlet før du går videre.' },
 ]
 
 export function BenefitsSection() {
