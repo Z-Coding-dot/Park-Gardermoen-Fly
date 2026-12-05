@@ -20,7 +20,7 @@ export function BookingActions({ step, onBack, onNext }: BookingActionsProps) {
         className="min-h-12 rounded-md bg-brand-green px-5 font-bold text-white"
         onClick={onNext}
       >
-        {step === 4 ? 'Vis forhåndsvisning' : 'Fortsett'}
+        {step === 4 ? 'Se bestillingsoversikt' : 'Fortsett'}
       </button>
     </div>
   )
